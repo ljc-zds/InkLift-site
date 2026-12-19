@@ -1,0 +1,20 @@
+# InkLift
+
+> Free signature extractor for photos, scans and PDF pages. Remove paper from an authorized handwritten signature and export a transparent PNG in your browser.
+
+## Signature tools
+
+- [Free signature extractor](./) — Extract a signature from an image or scan, crop the handwriting and download a PNG or JPG.
+- [PDF extractor](./extract-signature-from-pdf/) — Select any page or try a batch of PDFs.
+- [Signature background remover](./signature-background-remover/) — Clear shadows, clean up faint ink and check transparency.
+- [Photo and crop example](./#scan) — Practice on a photograph before using your own file.
+
+## Documentation
+
+- [Tool](./#tool) — Import JPG, PNG or WebP up to 20 MB.
+- [Scan example](./#scan) — Compare transparent PNG and white JPG downloads.
+- [Guide](./index.md) — Compare, crop, recolor and export ink.
+- [Pricing](./pricing.md) — Free manual exports on any page and the Day Pass batch preview.
+- [Privacy and use](./policies.md) — Local processing, limits and authorized use.
+- [Questions](./#faq) — Troubleshooting and supported files.
+- [Complete guide](./llms-full.txt) — Plain text for assistants.

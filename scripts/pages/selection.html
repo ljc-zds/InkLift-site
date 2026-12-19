@@ -1,0 +1,19 @@
+<dialog id="pdfDialog" aria-labelledby="pdfTitle">
+  <div class="picker">
+    <div class="bar"><h2 id="pdfTitle">@Crop Select your signature</h2><button class="iconbtn" id="pdfClose" aria-label="Close PDF preview">@X</button></div>
+    <div class="pageTools">
+      <button class="iconbtn" id="prevPage" aria-label="Previous page">@ChevronLeft</button>
+      <label>Page <input id="pageNumber" type="number" min="1" step="1" value="1" aria-label="Page number"> of <span id="pageCount">1</span></label>
+      <button class="iconbtn" id="nextPage" aria-label="Next page">@ChevronRight</button>
+      <button class="iconbtn" id="pdfLess" aria-label="Zoom page out">@ZoomOut</button>
+      <button class="iconbtn" id="pdfPan" aria-pressed="false" title="Scroll or select" aria-label="Scroll or select">@Hand</button>
+      <button class="iconbtn" id="pdfMore" aria-label="Zoom page in">@ZoomIn</button>
+    </div>
+    <div class="pdfChoice"><span>Manual selection is free on every page.</span><button id="scanPages">@ScanSearch Find signatures across pages</button></div>
+    <div id="pageScroll"><div id="sheet" hidden>
+      <canvas id="pdfCanvas" aria-label="PDF page. Drag a box around the signature, or use the arrow keys to move and Shift with arrows to resize." tabindex="0"></canvas>
+      <div id="pdfBox" hidden></div>
+    </div></div>
+    <div class="pageActions"><span id="pageStatus" role="status"></span><button class="btn gold" id="useArea" disabled>Use selection</button></div>
+  </div>
+</dialog>

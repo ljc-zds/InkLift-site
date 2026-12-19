@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs>
+  <pattern id="tiles" width="32" height="32" patternUnits="userSpaceOnUse">
+    <rect width="32" height="32" fill="#fff"/><path fill="#ebeae7" d="M0 0h16v16H0zm16 16h16v16H16z"/>
+  </pattern>
+</defs>
+<rect width="1200" height="630" fill="#faf9f6"/>
+<g font-family="Poppins" fill="#1c1b18">
+  <text x="69" y="119" font-size="50" font-weight="700">InkLift</text>
+  <text x="65" y="296" font-size="79" font-weight="700">Signature</text>
+  <text x="65" y="385" font-size="79" font-weight="700">Extractor</text>
+  <path d="M70 410Q214 396 441 406" stroke="#ffbe0a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <text x="69" y="500" font-size="30">From a photo or PDF</text>
+  <text x="69" y="542" font-size="30">to a transparent PNG.</text>
+</g>
+<g transform="translate(565 107)">
+  <rect width="565" height="416" rx="24" fill="url(#tiles)" stroke="#d6d0c6"/>
+  <path d="M24 0H280V416H24Q0 416 0 392V24Q0 0 24 0" fill="#e4dfd6"/>
+  <path d="M35 266C95 230 168 69 168 85S83 333 122 303Q140 282 165 249M41 239Q108 206 210 201M151 254C285 95 219 114 208 144S120 309 227 224C222 209 178 256 225 243S295 216 317 168S344 85 304 222S287 295 335 210S408 110 389 174S342 268 397 214Q410 179 418 209T449 203Q428 228 456 211T527 175M130 322Q291 262 492 247Q459 266 291 301" stroke="#1c1b18" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+  <path d="M280 0V416" stroke="#ffbe0a" stroke-width="4"/>
+  <circle cx="280" cy="208" r="24" fill="#ffbe0a" stroke="#fff" stroke-width="3"/>
+  <path d="M276 201l-7 7 7 7m8-14 7 7-7 7" stroke="#1c1b18" stroke-width="3" fill="none"/>
+</g>
+</svg>

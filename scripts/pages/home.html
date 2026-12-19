@@ -1,0 +1,31 @@
+<div class="band guide">
+<section class="content feature" id="scan">
+  <article>
+    <h2>Scan a signature from an image</h2>
+    <p>A shadow can make white paper look gray. Switch between Original, Transparent and White to see what happens to the shadow in this photo. Choose Try this crop to open the same selection in the editor.</p>
+    <h3 id="crop-guide">How to crop a signature from an image</h3>
+    <p>Choose <b>Crop</b> in the editor, draw a box around the handwriting, leave a little space around the longest stroke and select <b>Apply</b>. Raise <b>Background cleanup</b> to clear the paper. If a fine loop fades, lower cleanup slightly and raise <b>Ink strength</b>.</p>
+    <button class="btn dark" id="tryScan">@Crop Try this crop</button>
+  </article>
+  <figure>
+    <div class="photo"><canvas id="scanPhoto" width="1800" height="1800" role="img" aria-label="Fictional blue signature on a sheet of paper in sunlight and shadow beside a pen"></canvas><span class="cropGuide"></span>
+    <div id="scanResult" class="checker" hidden><canvas></canvas></div>
+    <span id="scanState">Original</span>
+    <div class="photoModes"><button id="paper" aria-pressed="true">Original</button><button id="nobg" aria-pressed="false">Transparent</button><button id="white" aria-pressed="false">White</button></div></div>
+    <figcaption>Fictional signature on a <a href="https://unsplash.com/photos/black-pen-on-white-paper-_8Av8gw79UY" target="_blank" rel="noopener">photo by Wulan Sari</a>.</figcaption>
+  </figure>
+</section>
+<section class="content exports" id="background">
+  <article><h3>Save the signature as PNG or JPG</h3><p>Use a transparent PNG to keep the text and lines of a document visible. Choose a white JPG for forms that require a solid background. Download either sample to check it in your editor.</p><a class="link" href="signature-background-remover/">Try the background remover @ArrowRight</a></article>
+  <button id="scanPng"><span class="checker"><canvas></canvas></span>Transparent PNG @Download</button>
+  <button id="scanJpg"><span><canvas></canvas></span>White JPG @Download</button>
+</section>
+</div>
+<section class="content feature reverse" id="pdf">
+  <div class="docArt"><div class="doc"><b>Studio North</b><span>Project approval</span><i></i><i></i><i></i><canvas id="docSign"></canvas><small>Approved by</small></div><span class="sheetTag">@FileCheck2 Transparent PNG</span></div>
+  <article><h2>Extract a signature from a PDF</h2>
+    <p>Open a PDF and visit any page for free. Find the right page and draw a box around your handwriting. Leave printed names, dates and signature lines outside the selection.</p>
+    <p>Need several signatures? Try batch extraction to check multiple pages at once and choose which results to keep.</p>
+    <a class="btn dark" href="extract-signature-from-pdf/">@FileText Open PDF extractor</a>
+  </article>
+</section>

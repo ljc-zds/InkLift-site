@@ -1,0 +1,24 @@
+{
+  "name": "inklift-site",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory public",
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/test.cjs && node scripts/batch-test.cjs && node scripts/tasks-test.cjs && node scripts/actions-test.cjs",
+    "test:samples": "node scripts/samples-test.cjs",
+    "screenshots": "node scripts/check.cjs",
+    "demo": "node scripts/demo.cjs",
+    "build:phase2": "node scripts/build.cjs --phase-2",
+    "pretest": "npm run build && npm run build:phase2",
+    "gefeisites": "npm run build && npm run build:phase2 && node scripts/gefeisites.cjs",
+    "test:gefeisites": "npm run gefeisites && node scripts/gefeisites-test.cjs",
+    "preview:phase1": "python3 -m http.server 4183 --bind 127.0.0.1 --directory dist/engine-1",
+    "preview:phase2": "python3 -m http.server 4184 --bind 127.0.0.1 --directory dist/engine-2"
+  },
+  "devDependencies": {
+    "lucide": "1.8.0",
+    "pdfjs-dist": "^5.7.284",
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

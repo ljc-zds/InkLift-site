@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+
+# Local exports and generated screenshots
+/InkLift*.zip
+/previews/*
+!/previews/engine-home-full.png
+!/previews/engine-home-1440.png
+!/previews/engine-home-390.png

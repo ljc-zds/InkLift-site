@@ -1,0 +1,24 @@
+<dialog id="batchDialog" aria-labelledby="batchHeading">
+  <div class="bar"><h2 id="batchHeading">@Layers Batch extraction</h2><button class="iconbtn" id="closeBatch" aria-label="Close batch extraction">@X</button></div>
+  <div class="batchBody">
+    <div class="batchTerms">@Ticket <b>Day Pass</b> <span>Free preview</span></div>
+    <p>Find possible signatures across pages, review the crops and save transparent PNGs in one ZIP. The planned price is $2.99 for 24 hours. No charge today.</p>
+    <input hidden id="batchFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,.pdf">
+    <div id="batchStart">
+      <button class="btn gold" id="pickBatch">@Files Choose files</button>
+      <button class="btn outline" id="demoBatch">@FileText Try sample files</button>
+      <small>Drop up to 10 PDFs or images here. Max 20 MB each, 50 pages total.</small>
+    <small>Files stay on your device. Only use signatures you have permission to process.</small>
+    </div>
+    <p id="batchStatus" role="status"></p>
+    <div id="review" hidden>
+      <p>Check every crop for stray text or missed strokes. Only select handwriting you have permission to use.</p>
+      <div id="batchList"></div>
+    </div>
+  </div>
+  <div class="batchActions">
+    <button class="btn outline" id="restartBatch" hidden>Start over</button>
+    <button class="btn dark" id="saveBatch" hidden>@Download <span>Download ZIP</span></button>
+    <button id="backToFree">Back to manual editing</button>
+  </div>
+</dialog>

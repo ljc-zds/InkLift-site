@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#faf9f6">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+{{canonical}}
+<link rel="icon" href="{{root}}assets/mark.svg">
+{{alternate}}
+<link rel="stylesheet" href="{{root}}style.css">
+<script type="application/ld+json">{{schema}}</script>
+<script defer src="{{root}}samples.js"></script>
+<script defer src="{{root}}tool.js"></script>
+{{pdfScripts}}
+<script defer src="{{root}}batch.js"></script>
+</head>
+<body id="top" data-page="{{id}}">
+<header><div class="head wrap">
+<a class="brand" href="{{home}}" aria-label="InkLift home">@Logo InkLift</a>
+<nav id="nav">{{nav}}</nav>
+<div class="actions"><button id="theme" class="iconbtn" aria-label="Switch to dark mode">@Moon @Sun</button><button class="btn dark" id="start">@Upload {{upload}}</button><button class="iconbtn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">@Menu</button></div>
+</div></header>
+<main>
+<section id="tool" class="wrap">
+<div class="intro">
+<div><h1>{{h1}}</h1><p>{{intro}}</p></div>
+<button class="batchEntry" data-batch aria-haspopup="dialog">
+<span class="stackArt" aria-hidden="true"><i></i><i></i><i>Clara</i></span>
+<span>Batch extraction<small>Day Pass · Free preview</small></span><span class="stub">@ArrowUpRight</span>
+</button></div>
+<div class="studio">
+<aside class="panel source"><div class="bar"><h2>{{fileIcon}} {{fileLabel}}</h2><span class="badge">Free editor</span><button class="clear tiny" id="clear" hidden>@Trash2 Remove</button></div>
+<div class="inputbox">
+<input id="upload" type="file" hidden accept="{{accept}}">
+<button id="drop" class="drop">
+<svg class="up-art" viewBox="0 0 112 82" fill="none" aria-hidden="true">
+<g stroke="#26231c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<rect x="24" y="12" width="54" height="55" rx="6" fill="#ffc323" transform="rotate(-12 51 39)"/>
+<g transform="rotate(8 57 41)"><rect x="33" y="13" width="56" height="59" rx="6" fill="white"/>
+<path d="M43 25h21M43 32h12" stroke="#c2bdb3"/>
+<path d="M41 55q26-35 15-10T63 49q-1 8 12-2m-29 14 31-6" stroke-width="1.85"/></g>
+<path d="M9 40 3 38m11-10-6-5m14-4-2-7m76 3 4-6m-1 14 9-3" stroke="#ecac04" stroke-width="3"/>
+</g></svg>
+<span class="btn gold">@Upload {{sourceAction}}</span><span class="dragtext">{{drag}}</span><span class="mobileTypes">{{mobileTypes}} · 20 MB</span><span class="hint">{{fileTypes}} · Up to 20 MB</span></button>
+{{changePage}}{{practice}}{{samplePicker}}
+
+<div class="privacy">@ShieldCheck <div><strong>Private by design</strong><p>{{fileLabel}} stays on this device.</p></div></div>
+</div></aside>
+<section class="panel preview" aria-label="Signature preview" id="preview">
+<div class="bar"><div class="segment tabs" aria-label="Preview modes"><button data-mode="compare" aria-pressed="true">@Columns2 Compare</button><button data-mode="result">Result</button><button data-mode="original">Original</button></div>
+<div class="fileInfo"><span id="fileName">Sample signature</span><span id="size"></span></div>
+<button id="expand" class="iconbtn" title="Expand preview" aria-label="Expand preview">@Maximize @Minimize</button></div>
+<div id="stage" class="checker" data-mode="compare">
+<div id="imageArea"><canvas id="clean"></canvas><div id="before"><canvas id="raw"></canvas></div></div>
+<span class="tag originalTag">Original</span><span class="tag resultTag">Result</span>
+<div id="split" role="slider" aria-label="Compare original and result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><span>@ChevronsLeftRight</span></div>
+{{backdrops}}
+<div id="cropper" hidden><div id="cropRect"></div></div>
+<div id="noInk" hidden>Can't find dark ink. Lower the cleanup level or try a clearer photo.</div>
+</div>
+<div class="previewFoot">
+<div class="zoom"><button class="iconbtn" id="less" aria-label="Zoom out">@Minus</button><button id="actual" title="Reset zoom">100%</button><button class="iconbtn" id="more" aria-label="Zoom in">@Plus</button><i></i><button class="iconbtn" id="fit" aria-label="Fit image" title="Fit image">@Scan</button></div>
+<div class="edit"><button id="rotate" title="Rotate 90 degrees">@RotateCw Rotate</button><i></i><button id="crop">@Crop Crop</button></div>
+<div class="cropControls" hidden><span>Drag to select an area</span><button id="cancel">Cancel</button><button id="apply" class="btn gold">{{cropAction}}</button></div>
+</div></section>
+<aside class="panel config"><div class="bar"><h2>@SlidersHorizontal {{panelTitle}}</h2><button id="reset" class="tiny">@RotateCcw Reset</button></div>
+<div class="controls">
+{{tweaks}}
+<div class="inkrow"><h3>Ink color</h3>
+<div class="colors" id="inks">
+<button style="--color:#171717" data-ink="#171717" title="Black" aria-label="Black ink" aria-pressed="true">@Check</button><button style="--color:#194ee7" data-ink="#194ee7" title="Blue" aria-label="Blue ink" aria-pressed="false">@Check</button><button style="--color:#182c5b" data-ink="#182c5b" title="Navy" aria-label="Navy ink" aria-pressed="false">@Check</button><button style="--color:#137657" data-ink="#137657" title="Green" aria-label="Green ink" aria-pressed="false">@Check</button><button style="--color:#ba3832" data-ink="#ba3832" title="Red" aria-label="Red ink" aria-pressed="false">@Check</button>
+<label class="custom" title="Custom ink color"><input type="color" id="custom" value="#8934c8" aria-label="Custom ink color"></label>
+</div>{{proof}}</div>
+<div class="slider"><label for="cleanup">Background cleanup<output for="cleanup">45%</output></label><input type="range" min="0" max="100" value="45" id="cleanup"></div><div class="slider"><label for="strength">Ink strength<output for="strength">80%</output></label><input type="range" min="0" max="100" value="80" id="strength"></div><div class="slider"><label for="smooth">Edge smoothing<output for="smooth">25%</output></label><input type="range" min="0" max="100" value="25" id="smooth"></div>
+<div class="option"><label for="trim">Auto-crop</label><input class="switch" type="checkbox" role="switch" id="trim" checked></div>
+</div>
+<div class="export"><button class="btn dark" id="download">@Download <span>{{saveAction}}</span></button>
+<p class="promise">Free · No watermark · No sign-up</p>
+<div class="exportother"><button id="copy">@Copy Copy image</button><button id="jpg">@FileImage <span>Save JPG</span></button></div></div>
+</aside>
+</div>
+</section>
+{{pdfDialog}}
+{{batchDialog}}
+{{content}}
+{{examples}}
+{{guide}}
+{{rates}}
+{{compare}}
+<div><section class="content faq" id="faq">
+<div><h2>{{questions}}</h2><a class="btn outline" href="#tool">Back to the editor @ArrowUp</a></div>
+<div>{{faq}}</div>
+</section></div>
+<section class="content center closing"><div class="cta"><h2>{{cta}}</h2><p>{{closing}}</p><a href="#tool" class="btn dark">Back to the editor @ArrowUp</a> <a href="{{pricing}}" class="btn outline">See pricing</a></div></section>
+</main>
+<footer><div class="content"><div class="footgrid"><div><a href="{{home}}" class="brand">@Logo InkLift</a><p>Extract handwriting from images and PDFs in your browser. Choose any page and export for free without a watermark.</p></div>
+<div><b>Tools</b>{{tools}}<a href="{{pricing}}">Pricing</a></div>
+<div><b>Help</b><a href="#how-it-works">How it works</a><a href="{{main}}#scan">Scan and crop</a><a href="{{main}}#examples">Examples</a><a href="#faq">FAQ</a></div>
+<div><b>Information</b><a href="{{root}}policies.md">Privacy and terms</a><a href="#credits">Day Pass</a><a href="#resources">Document tools</a><a href="#ai-summary">AI summary</a></div></div>
+<div class="resources" id="resources"><b>Document tools</b>
+<div class="rail"><div class="track"><div class="partners">
+<a target="_blank" rel="noopener" href="https://docs.google.com/">@FileText Google Docs</a>
+<a target="_blank" rel="noopener" href="https://www.microsoft.com/microsoft-365/word">@FileType Microsoft Word</a>
+<a target="_blank" rel="noopener" href="https://www.adobe.com/acrobat.html">@Files Adobe Acrobat</a>
+<a target="_blank" rel="noopener" href="https://www.libreoffice.org/">@FilePenLine LibreOffice</a>
+<a target="_blank" rel="noopener" href="https://www.apple.com/pages/">@PenLine Apple Pages</a>
+<a target="_blank" rel="noopener" href="https://www.onlyoffice.com/">@PanelsTopLeft ONLYOFFICE</a>
+<a target="_blank" rel="noopener" href="https://www.zoho.com/writer/">@NotebookPen Zoho Writer</a>
+<a target="_blank" rel="noopener" href="https://www.canva.com/">@Palette Canva</a>
+</div></div></div>
+<button id="pauseRail" class="iconbtn" aria-label="Pause scrolling" aria-pressed="false">@Pause @Play</button></div>
+<div class="last">
+<span>© 2026 InkLift. All rights reserved.</span>
+<div class="ai-links">
+<div class="models" id="ai-summary">
+<button id="brief" title="Copy summary prompt" aria-label="AI summary — copy prompt">AI summary</button>
+<div class="model-icons">
+<a href="https://chatgpt.com/" target="_blank" rel="noopener" title="ChatGPT"><img src="{{root}}assets/openai.svg" alt="ChatGPT" width="16" height="16"></a>
+<a href="https://claude.ai/" target="_blank" rel="noopener" title="Claude"><img src="{{root}}assets/claude-color.svg" alt="Claude" width="16" height="16"></a>
+<a href="https://www.perplexity.ai/" target="_blank" rel="noopener" title="Perplexity"><img src="{{root}}assets/perplexity-color.svg" alt="Perplexity" width="16" height="16"></a>
+<a href="https://grok.com/" target="_blank" rel="noopener" title="Grok"><img src="{{root}}assets/grok.svg" alt="Grok" width="16" height="16"></a>
+<a href="https://gemini.google.com/" target="_blank" rel="noopener" title="Gemini"><img src="{{root}}assets/gemini-color.svg" alt="Gemini" width="16" height="16"></a>
+<span class="divider" aria-hidden="true"></span>
+<a href="https://www.google.com/" target="_blank" rel="noopener" title="Google"><img src="{{root}}assets/google-color.svg" alt="Google" width="16" height="16"></a>
+<a href="https://www.bing.com/" target="_blank" rel="noopener" title="Bing"><img src="{{root}}assets/bing-color.svg" alt="Bing" width="16" height="16"></a>
+<a href="https://duckduckgo.com/" target="_blank" rel="noopener" title="DuckDuckGo"><img src="{{root}}assets/duckduckgo.svg" alt="DuckDuckGo" width="16" height="16"></a>
+</div>
+</div>
+<div class="agent-docs"><span>For AI agents</span>
+<a href="{{root}}llm.txt">llm.txt</a>
+<a href="{{root}}llms.txt">llms.txt</a>
+<a href="{{root}}llms-full.txt">llms-full.txt</a>
+<a href="{{root}}index.md">index.md</a>
+<a href="{{root}}pricing.md">pricing.md</a>
+<a href="{{root}}policies.md">policies.md</a>
+</div>
+</div>
+</div></div></footer>
+<div role="status" id="toast" hidden></div>
+</body></html>
