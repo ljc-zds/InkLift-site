@@ -1,6 +1,6 @@
 // Exercise every page's main action with an uploaded file, independently of the samples.
 const assert=require('node:assert/strict')
-const {chromium}=require('playwright')
+const {chromium}=require('./playwright.cjs')
 const sharp=require('sharp')
 const fs=require('node:fs')
 const pages=require('./pages.cjs')

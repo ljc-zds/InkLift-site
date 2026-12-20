@@ -1,8 +1,30 @@
-const {chromium}=require('playwright')
+const {chromium}=require('./playwright.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const {execFileSync}=require('node:child_process')
+const {inflateRawSync}=require('node:zlib')
 const sharp=require('sharp')
+function readZipEntries(file) {
+ const buffer=fs.readFileSync(file)
+ const entries=[]
+ let offset=0
+ while(offset+30<=buffer.length){
+  const signature=buffer.readUInt32LE(offset)
+  if(signature===0x02014b50||signature===0x06054b50)break
+  assert.equal(signature,0x04034b50,'unexpected ZIP record')
+  const method=buffer.readUInt16LE(offset+8)
+  const compressedSize=buffer.readUInt32LE(offset+18)
+  const nameLength=buffer.readUInt16LE(offset+26)
+  const extraLength=buffer.readUInt16LE(offset+28)
+  const name=buffer.toString('utf8',offset+30,offset+30+nameLength)
+  const start=offset+30+nameLength+extraLength
+  const compressed=buffer.subarray(start,start+compressedSize)
+  const data=method===0?compressed:method===8?inflateRawSync(compressed):null
+  assert(data,'unsupported ZIP compression method '+method)
+  entries.push({name,data})
+  offset=start+compressedSize
+ }
+ return entries
+}
 ;(async()=>{
  const browser=await chromium.launch()
  const server=await require('./server.cjs')(process.argv[2]||'public')
@@ -34,10 +56,10 @@ const sharp=require('sharp')
   const dl=p.waitForEvent('download')
   await p.click('#saveBatch')
   const file=await (await dl).path()
-  execFileSync('unzip',['-t',file])
-  const names=execFileSync('unzip',['-Z1',file],{encoding:'utf8'}).trim().split('\n')
+  const entries=readZipEntries(file)
+  const names=entries.map(entry=>entry.name)
   assert.deepEqual(names,['file-2-page-1-crop-1.png','file-3-page-1-crop-1.png'])
-  for(const name of names)assert((await sharp(execFileSync('unzip',['-p',file,name])).metadata()).hasAlpha)
+  for(const entry of entries)assert((await sharp(entry.data).metadata()).hasAlpha)
   await boxes.nth(1).uncheck()
   await boxes.nth(2).uncheck()
   assert(await p.isDisabled('#saveBatch'))

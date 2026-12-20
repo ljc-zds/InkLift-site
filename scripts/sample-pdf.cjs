@@ -1,5 +1,5 @@
 // Rebuild the two-page practice file with the editor's fictional ink strokes.
-const {chromium}=require('playwright')
+const {chromium}=require('./playwright.cjs')
 const fs=require('node:fs')
 ;(async()=>{
   const browser=await chromium.launch()

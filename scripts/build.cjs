@@ -10,6 +10,22 @@ const pages = require('./pages.cjs')
 const template = fs.readFileSync('scripts/template.html', 'utf8')
 const logo = fs.readFileSync('public/assets/mark.svg','utf8').replace('<svg ','<svg aria-hidden="true" ')
 const drawn=new Set()
+function copyTree(source, destination) {
+  fs.mkdirSync(destination, {recursive:true})
+  for (const entry of fs.readdirSync(source, {withFileTypes:true})) {
+    const from = path.join(source, entry.name)
+    const to = path.join(destination, entry.name)
+    if (entry.isDirectory()) copyTree(from, to)
+    else fs.copyFileSync(from, to)
+  }
+}
+function copyPdfAsset(item) {
+  const source = path.join('node_modules/pdfjs-dist', item)
+  const destination = path.join(vendor, path.basename(item))
+  const stat = fs.statSync(source)
+  if (stat.isDirectory()) copyTree(source, destination)
+  else fs.copyFileSync(source, destination)
+}
 function icon(id) {
   if (drawn.has(id)) return '<svg class="icon" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="#glyph-'+id+'"/></svg>'
   if (id === 'Logo') return logo
@@ -20,12 +36,12 @@ function icon(id) {
   return '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.85" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g id="glyph-'+id+'">'+elements.join('')+'</g></svg>'
 }
 
-if (phase2) fs.cpSync('public', out, {recursive:true})
+if (phase2) copyTree('public', out)
 // Load these files only when a PDF is opened. Keep parser, worker and codecs in sync.
 const vendor = out + '/assets/pdfjs/'
 fs.mkdirSync(vendor, {recursive:true})
 for (const item of ['LICENSE','build/pdf.min.mjs','build/pdf.worker.min.mjs','cmaps','standard_fonts','wasm','iccs']) {
-  fs.cpSync('node_modules/pdfjs-dist/'+item, vendor+path.basename(item), {recursive:true})
+  copyPdfAsset(item)
 }
 
 for (const page of pages) {

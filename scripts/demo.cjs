@@ -1,5 +1,5 @@
 process.chdir(require('node:path').resolve(__dirname, '..'))
-const {chromium}=require('playwright')
+const {chromium}=require('./playwright.cjs')
 const {spawn}=require('child_process')
 const {once}=require('events')
 ;(async()=>{

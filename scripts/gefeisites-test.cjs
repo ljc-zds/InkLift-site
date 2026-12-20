@@ -1,6 +1,6 @@
 // Render the local draft fields for functional checks without a remote site.
 const fs = require('node:fs')
-const {chromium}=require('playwright')
+const {chromium}=require('./playwright.cjs')
 const serve=require('./server.cjs')
 const root='dist/gefeisites'
 const read=name=>fs.readFileSync(root+'/'+name,'utf8')

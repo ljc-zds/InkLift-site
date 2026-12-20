@@ -1,4 +1,4 @@
-const {chromium}=require('playwright')
+const {chromium}=require('./playwright.cjs')
 const sharp=require('sharp')
 const assert=require('node:assert/strict')
 const pages=require('./pages.cjs')

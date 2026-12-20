@@ -1,5 +1,5 @@
 process.chdir(require('node:path').resolve(__dirname, '..'))
-const {chromium}=require('playwright')
+const {chromium}=require('./playwright.cjs')
 ;(async()=>{
 const browser=await chromium.launch({headless:true})
 const server=await require('./server.cjs')()
